@@ -1,0 +1,5 @@
+﻿# 仅用于后续扩展：当前演示版 WebUI 为纯前端静态页面，无需安装依赖。
+# 若要改为 Gradio + Transformers，请按需添加：
+# gradio
+# transformers
+# torch

@@ -1,0 +1,89 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>twitter-roberta-base-sentiment WebUI（演示版）</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">TR</div>
+      <div>
+        <div class="title">twitter-roberta-base-sentiment · WebUI</div>
+        <div class="subtitle">情感分析可视化演示界面（不下载模型，展示前端流程）</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge">RoBERTa</span>
+      <span class="badge">TweetEval</span>
+      <span class="badge">Sentiment</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>输入</h2>
+      <p class="muted">在真实部署中，文本将送入已加载的 Transformer 模型；此演示版采用“模拟推理”返回概率分布，用于验证 UI 与可视化链路。</p>
+
+      <label class="label" for="text">待分析文本</label>
+      <textarea id="text" class="textarea" rows="4" placeholder="例如：This movie is surprisingly good! 也可输入中文。"></textarea>
+
+      <div class="row">
+        <button id="run" class="btn primary">运行（模拟）</button>
+        <button id="reset" class="btn">重置</button>
+        <div class="hint">提示：你也可以在后续把“模拟推理”替换为 Transformers 推理函数。</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <h2>结果</h2>
+        <div class="result">
+          <div class="result-label">预测标签</div>
+          <div id="pred" class="pred">—</div>
+        </div>
+        <div class="divider"></div>
+        <h3>类别概率</h3>
+        <canvas id="chart" width="640" height="260" class="chart" aria-label="probability chart"></canvas>
+        <div class="legend">
+          <span><span class="dot neg"></span> negative</span>
+          <span><span class="dot neu"></span> neutral</span>
+          <span><span class="dot pos"></span> positive</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>推理细节（演示）</h2>
+        <div class="kv">
+          <div class="k">Tokenizer</div><div class="v">RoBERTa BPE（示意）</div>
+          <div class="k">Max length</div><div class="v">128（示意）</div>
+          <div class="k">Device</div><div class="v">CPU / GPU（示意）</div>
+          <div class="k">Post-processing</div><div class="v">Softmax 概率归一化</div>
+        </div>
+        <div class="note">
+          <strong>占位说明：</strong>本页面用于快速验收“输入 → 预测 → 概率可视化”的交互闭环，避免在模板工程中引入大模型文件与长耗时下载。
+        </div>
+      </section>
+    </section>
+
+    <section class="card">
+      <h2>下一步对接真实模型（建议）</h2>
+      <p class="muted">后端对接时，可在本地或服务器准备模型权重与 tokenizer，并将本页面的 <code>mockInfer()</code> 替换为实际推理调用；本仓库不包含任何模型权重文件。</p>
+      <pre class="code"><code>// 伪代码（示意）
+// const { tokenizer, model } = await loadModel(...)
+// const logits = await model(tokenizer(text))
+// const probs = softmax(logits)
+// return { negative: probs[0], neutral: probs[1], positive: probs[2] }</code></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>twitter-roberta-base-sentiment-WebUI · Template Demo</div>
+    <div class="muted">本页面仅展示 UI 与可视化，不执行真实模型推理。</div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
